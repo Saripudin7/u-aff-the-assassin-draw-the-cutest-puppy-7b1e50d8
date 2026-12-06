@@ -22,8 +22,11 @@ a butterfly, floating hearts and sparkles under soft clouds.
   and writes `entry.png`. Run it with `python3 render.py`.
 - `main.py` is the entrypoint: stdlib only, it copies the pre-rendered
   `entry.png` to `/output/entry.png` (or `$MAKEFUN_OUTPUT/entry.png`),
-  because the grading sandbox has no Pillow. The copy is byte-identical
-  on every run.
+  because the grading sandbox has no Pillow. Before and after the copy
+  it verifies the file three ways: its SHA-256 must match the pinned
+  digest recorded in the code, every PNG chunk's CRC-32 must check out,
+  and the file must end with a proper IEND chunk — plus the 1024x1024
+  dimensions and the 1 MiB gate. The copy is byte-identical on every run.
 - `entry.png` is 1024x1024 PNG, well under the 1 MiB gate.
 
 ## License
